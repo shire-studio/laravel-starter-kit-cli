@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use Laravel\Boost\Mcp\Tools\ApplicationInfo;
 use Laravel\Boost\Mcp\Tools\BrowserLogs;
 use Laravel\Boost\Mcp\Tools\DatabaseConnections;
 use Laravel\Boost\Mcp\Tools\DatabaseQuery;
@@ -55,7 +54,6 @@ return [
     'mcp' => [
         'tools' => [
             'exclude' => [
-                ApplicationInfo::class,
                 BrowserLogs::class,
                 DatabaseConnections::class,
                 DatabaseQuery::class,
