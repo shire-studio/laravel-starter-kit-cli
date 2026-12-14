@@ -7,28 +7,24 @@
     "license": "MIT",
     "require": {
         "php": "^8.5.0",
-        "illuminate/view": "^13.38",
+        "illuminate/view": "^13.46",
         "laravel-zero/foundation": "^13.25",
-        "laravel-zero/framework": "^13.0"
+        "laravel-zero/framework": "^13.1"
     },
     "require-dev": {
-        "driftingly/rector-laravel": "^2.7.0",
-        "larastan/larastan": "^3.13.1",
-        "laravel/boost": "^2.10.3",
-        "laravel/pint": "^1.32.1",
-        "laravel/vet": "^0.2.1",
+        "driftingly/rector-laravel": "^2.7.3",
+        "larastan/larastan": "^3.16.0",
+        "laravel/boost": "^2.11.1",
+        "laravel/pint": "^1.32.3",
         "mockery/mockery": "^1.6.15",
-        "pestphp/pest": "^5.3.1",
+        "pestphp/pest": "^5.4.0",
         "pestphp/pest-plugin-agent": "^5.0.0",
-        "pestphp/pest-plugin-phpstan": "^5.2.2",
-        "pestphp/pest-plugin-rector": "^5.0.6",
-        "pestphp/pest-plugin-type-coverage": "^5.0.3",
-        "phpstan/phpstan": "^2.3.1",
-        "rector/rector": "^2.7.0",
+        "pestphp/pest-plugin-phpstan": "^5.4.0",
+        "pestphp/pest-plugin-rector": "^5.1.0",
+        "pestphp/pest-plugin-type-coverage": "^5.1.2",
+        "phpstan/phpstan": "^2.4.0",
+        "rector/rector": "^2.9.4",
         "roave/security-advisories": "dev-latest"
-    },
-    "conflict": {
-        "brianium/paratest": ">=7.26.1"
     },
     "autoload": {
         "psr-4": {
@@ -51,13 +47,13 @@
             "rector",
             "pint --parallel"
         ],
-        "test:type-coverage": "pest --type-coverage --min=100",
+        "test:type-coverage": "pest --type-coverage --min=100 --memory-limit=512M",
         "test:lint": [
             "pint --parallel --test",
             "rector --dry-run"
         ],
         "test:unit": "pest --parallel --coverage --exactly=100.0",
-        "test:types": "phpstan",
+        "test:types": "phpstan --memory-limit=512M",
         "test": [
             "@test:lint",
             "@test:types",
@@ -70,9 +66,13 @@
         "sort-packages": true,
         "optimize-autoloader": true,
         "allow-plugins": {
-            "laravel/vet": true,
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
+        },
+        "policy": {
+            "cooldown": {
+                "period": "2 days"
+            }
         }
     },
     "minimum-stability": "dev",

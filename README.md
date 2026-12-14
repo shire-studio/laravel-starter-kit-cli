@@ -176,17 +176,9 @@ The unit suite also runs Pest's `php`, `strict` and `security` arch presets.
 
 CI runs `composer test` on PHP 8.5 for every push and pull request to `main`. Dependabot handles GitHub Actions and Composer updates.
 
-### Vetting Dependencies
+### Dependency Cooldown
 
-[laravel/vet](https://github.com/laravel/vet) checks every installed package against the hashes in `vet.json`, and holds back anything released in the last 2 days (`minimum-release-age`).
-
-When you add, remove or update a package, run vet and commit the updated `vet.json` with your lock file:
-
-```bash
-vendor/bin/vet
-```
-
-**Note:** `brianium/paratest` is held below 7.26.1 by a `conflict` entry in `composer.json`. Its new `WrapperWorker` constructor breaks parallel runs on Pest 5.3.1. Drop the conflict once Pest fixes it.
+Composer's [cooldown policy](https://getcomposer.org/doc/06-config.md#cooldown) holds back any package version released in the last 2 days, set by `config.policy.cooldown.period` in `composer.json`. It applies to `composer update` and `composer require`. Run `composer update -vv` to list the versions it withholds.
 
 ### Building the PHAR
 
